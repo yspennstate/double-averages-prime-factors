@@ -1,0 +1,370 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Torus}{\mathbb T}
+\newcommand{\Pois}{\operatorname{Pois}}
+
+\title{Divergence of double ergodic averages along the number of prime factors}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia
+(BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $\Omega(n)$ be the number of prime factors of $n$ counted with multiplicity. Bergelson and Richter proved that in
+a uniquely ergodic system the averages of a continuous function along $T^{\Omega(n)}x$ converge at every point $x$.
+Charamaras, Koutsogiannis and Tsinas asked under which assumptions the double averages of $F(T^{\Omega(n)}x)\,
+G(T^{2\Omega(n)}x)$ converge for all continuous $F,G$ and every point $x$. We show that convergence of averages along
+$\Omega(n)$ of a bounded sequence implies convergence of its Ces\`aro averages, with the same limit. Combined with an
+example of Ouyang and Wu, this gives a minimal uniquely ergodic homeomorphism for which the double averages diverge at
+some point. We also give a homeomorphism all of whose positive powers are uniquely ergodic, and a point at which the
+double averages have both $1$ and $-1$ as limit points.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+For a positive integer $n$ let $\Omega(n)$ be the number of prime factors of $n$ counted with multiplicity, with
+$\Omega(1)=0$. A topological dynamical system is a pair $(X,T)$ of a compact metric space $X$ and a continuous map
+$T\colon X\to X$; it is uniquely ergodic if it has exactly one invariant Borel probability measure, and strictly
+ergodic if it is moreover minimal. Bergelson and Richter proved that if $(X,T)$ is uniquely ergodic with invariant
+measure $\mu$, then
+\[
+ \lim_{N\to\infty}\frac1N\sum_{n=1}^N F(T^{\Omega(n)}x)=\int F\,d\mu
+\]
+for every $F\in C(X)$ and every $x\in X$ \cite[Theorem~A]{BR}. For bounded measurable functions the pointwise
+statement fails: Loyd showed that in every non-atomic ergodic system there is a bounded measurable function whose
+averages along $\Omega(n)$ diverge almost everywhere \cite{Lo}. Kanigowski and Loyd studied the set of limit points of
+the measures $\frac1N\sum_{n\le N}\delta_{T^{\Omega(n)}x}$ in general systems \cite{KL}. They proved that every ergodic
+measure which is a limit point of the Ces\`aro averages $\frac1N\sum_{n<N}\delta_{T^{n}x}$ is also a limit point of the
+averages along $\Omega(n)$ \cite[Theorem~1.1]{KL}. They gave a point that is generic for a non-ergodic measure whose
+averages along $\Omega(n)$ do not converge to that measure \cite[Proposition~1.2]{KL}, and they showed that for the
+discrete horocycle flow on a non-compact quotient of $\mathrm{PSL}(2,\mathbb R)$ there is a continuous function of
+compact support whose averages along $\Omega(n)$ diverge at almost every point \cite[Corollary~1.5]{KL}.
+
+Charamaras, Koutsogiannis and Tsinas proved norm convergence of multiple ergodic averages for commuting finitely
+generated multiplicative actions \cite[Theorem~1.1]{CKT} and asked the following \cite[Problem~1.4]{CKT}: for an
+invertible topological dynamical system $(X,T)$, under what assumptions do the averages
+\begin{equation}\label{eq:double}
+ \frac1N\sum_{n=1}^N F(T^{\Omega(n)}x)\,G(T^{2\Omega(n)}x)
+\end{equation}
+converge for every $F,G\in C(X)$ and every $x\in X$? The results below show that unique ergodicity, and even strict
+ergodicity, does not suffice, and that unique ergodicity of every power $T^q$ does not suffice either.
+
+The first result compares averages along $\Omega(n)$ with Ces\`aro averages. For $k\ge0$ and $N\ge1$ let
+$\nu_N(k)=\frac1N\#\{1\le n\le N:\Omega(n)=k\}$, so that $\frac1N\sum_{n\le N}c(\Omega(n))=\sum_k\nu_N(k)c(k)$ for any
+sequence $c$.
+
+\begin{theorem}\label{thm:transfer}
+Let $c\colon\Z_{\ge0}\to\mathbb C$ be bounded. If
+\[
+ \lim_{N\to\infty}\frac1N\sum_{n=1}^N c(\Omega(n))=L,
+\]
+then $\lim_{K\to\infty}\frac1K\sum_{k=0}^{K-1}c(k)=L$.
+\end{theorem}
+
+In other words, averaging along $\Omega(n)$ is, up to an error that tends to zero, averaging against a Poisson law
+whose mean $\sum_{p\le N}1/p$ grows slowly, and for bounded sequences convergence of these averages implies Ces\`aro
+convergence to the same limit. So a point whose Ces\`aro double averages diverge also has divergent averages \eqref{eq:double}. The
+nearest earlier statements are an identity from Richter's proof of the prime number theorem \cite{Ri}, quoted by
+Bergelson and Richter as $\frac1N\sum_{n\le N}a(\Omega(n)+1)=\frac1N\sum_{n\le N}a(\Omega(n))+o(1)$ for bounded $a$
+\cite[(1.4)]{BR}, and their remark that the weights $\nu_N(k)$ are asymptotically invariant under the shift $k\mapsto
+k+1$ \cite[Remark~1.3]{BR}. Theorem~\ref{thm:transfer} compares the averages along $\Omega(n)$ with Ces\`aro
+averages.
+
+The converse fails: the point of \cite[Proposition~1.2]{KL} is generic for a measure $\mu$, so the Ces\`aro averages
+of $c(k)=F(T^kx)$ converge for every continuous $F$, while the averages along $\Omega(n)$ do not converge to $\int
+F\,d\mu$ for some $F$; by Theorem~\ref{thm:transfer} they do not converge at all. Kanigowski and
+Loyd also describe a result of Furlong, a point of a full shift on a finite alphabet that is generic for a Dirac measure
+and for which every invariant measure is a limit point of the averages along $\Omega(n)$ \cite[Section~1]{KL}; there
+the limit measure is ergodic.
+
+Ouyang and Wu gave a strictly ergodic homeomorphism, a Floyd--Auslander system, with a point $x$ and continuous $f_1,
+f_2$ for which $\frac1N\sum_{n=0}^{N-1}f_1(T^nx)f_2(T^{2n}x)$ does not converge \cite[Theorem~D]{OW}. Applying
+Theorem~\ref{thm:transfer} to $c(k)=f_1(T^kx)f_2(T^{2k}x)$ gives the following.
+
+\begin{corollary}\label{cor:se}
+There is a strictly ergodic homeomorphism $T$ of a compact metric space $X$, a point $x\in X$ and $F,G\in C(X)$ for
+which the averages \eqref{eq:double} do not converge.
+\end{corollary}
+
+A Floyd--Auslander system is an almost one-to-one extension of an odometer \cite[Section~5.1]{OW}, so some of its
+powers are not uniquely ergodic. The next example has all powers uniquely ergodic; it is not minimal.
+
+\begin{theorem}\label{thm:totue}
+There exist a homeomorphism $T$ of a compact metric space $X$, a point $x\in X$ and $F,G\in C(X)$ such that $T^q$
+has exactly one invariant Borel probability measure for every $q\ge1$, and the averages \eqref{eq:double} have both $1$
+and $-1$ as limit points.
+\end{theorem}
+
+For the point $x$ constructed in Section~\ref{sec:totue} each summand of \eqref{eq:double} is $1$ or $-1$ (see \eqref{eq:sign} below),
+so consecutive averages differ by at most $2/(N+1)$, and the set of limit points of the averages is the whole interval
+$[-1,1]$.
+
+The construction modulates an irrational rotation by a half turn on sparse blocks. The blocks are invisible to every
+invariant measure, and the averages along $\Omega(n)$ see them because $\Omega(n)$ concentrates near $\log\log N$.
+
+\begin{remark}\label{rem:product}
+Let $S=T\times T^2$ on $X\times X$ and let $Y_x$ be the closure of $\{S^k(x,x):k\ge0\}$. If $(Y_x,S)$ is uniquely
+ergodic, then \cite[Theorem~A]{BR} applied to $(Y_x,S)$ and the function $F\otimes G$ shows that \eqref{eq:double}
+converges at $x$ for all $F,G\in C(X)$. In the other direction, if \eqref{eq:double} converges at $x$ for all $F,G$,
+then by Theorem~\ref{thm:transfer} the Ces\`aro averages of $(F\otimes G)(S^k(x,x))$ converge for all $F,G$. Finite
+sums of the functions $F\otimes G$ are dense in $C(X\times X)$ by the Stone--Weierstrass theorem, so the point $(x,x)$
+is generic for an $S$-invariant measure.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:transfer}}\label{sec:transfer}
+
+The proof passes from averages along $\Omega(n)$ to Poisson means, from Poisson means to Abel means, and from Abel
+means to Ces\`aro means. Write $\|c\|=\sup_k|c(k)|$; implied constants in $O(\cdot)$ are absolute. For $\lambda>0$ let
+\[
+ P_\lambda(c)=\sum_{k\ge0}e^{-\lambda}\frac{\lambda^k}{k!}\,c(k)
+\]
+be the mean of $c$ against the Poisson law of mean $\lambda$, and let $H(N)=\sum_{p\le N}1/p$, the sum over primes.
+The mean $P_\lambda(c)$ is Borel's exponential mean of the sequence $c$ \cite[\S4.12]{Ha}. Steps~2 and~3 show that
+for bounded sequences convergence of the Borel means implies convergence of the Abel means, and convergence of the Abel
+means implies Ces\`aro convergence, to the same limit; the second implication is the theorem of Hardy and Littlewood
+\cite{HL}, \cite[Theorem~94]{Ha}, and we include the short proof of the first.
+
+\emph{Step 1: $P_\lambda(c)\to L$ as $\lambda\to\infty$.} Charamaras, Koutsogiannis and Tsinas, building on
+Tenenbaum \cite{Te}, show in \cite[Corollary~2.7]{CKT} that for a nonempty set of primes $P\subset[2,N]$ the number of
+prime factors of $n$ in $P$, counted with multiplicity, for $n$ uniform in $\{1,\dots,N\}$, is within total variation
+distance $O\big((\sum_{p\in P}1/p)^{-1/2}\big)$ of a Poisson variable with mean $\sum_{p\in P}1/p$. (Their statement is
+for several disjoint sets of primes; we use one.) With $P$ the set of primes up to $N$ this gives
+\[
+ \sum_{k\ge0}\big|\nu_N(k)-e^{-H(N)}H(N)^k/k!\big|=O\big(H(N)^{-1/2}\big),
+\]
+so $|\frac1N\sum_{n\le N}c(\Omega(n))-P_{H(N)}(c)|=O(\|c\|H(N)^{-1/2})$, and $P_{H(N)}(c)\to L$ because $H(N)\to\infty$.
+Differentiating term by term,
+\[
+ \frac{d}{d\lambda}P_\lambda(c)=\sum_{k\ge0}e^{-\lambda}\frac{\lambda^k}{k!}\big(c(k+1)-c(k)\big),
+\]
+so $\lambda\mapsto P_\lambda(c)$ is $2\|c\|$-Lipschitz. Given $\lambda\ge H(2)$, let $N$ be the largest integer with
+$H(N)\le\lambda$. Then $\lambda-H(N)<H(N+1)-H(N)\le1/(N+1)$, so $|P_\lambda(c)-P_{H(N)}(c)|\le2\|c\|/(N+1)$. As
+$\lambda\to\infty$ also $N\to\infty$, and Step~1 follows.
+
+\emph{Step 2: the Abel means converge to $L$.} Let $0<s<1$ and $\theta=(1-s)/s$. For every $k\ge0$,
+\[
+ \int_0^\infty e^{-\lambda}\frac{\lambda^k}{k!}\,\theta e^{-\theta\lambda}\,d\lambda
+ =\frac{\theta}{(1+\theta)^{k+1}}=(1-s)s^k,
+\]
+since $1+\theta=1/s$. Multiplying by $c(k)$ and summing, which is allowed since $c$ is bounded, gives
+\[
+ (1-s)\sum_{k\ge0}c(k)s^k=\int_0^\infty P_\lambda(c)\,\theta e^{-\theta\lambda}\,d\lambda .
+\]
+Given $\varepsilon>0$ choose $\Lambda$ with $|P_\lambda(c)-L|<\varepsilon$ for $\lambda>\Lambda$. Then the right-hand side
+differs from $L$ by at most $\varepsilon+2\|c\|(1-e^{-\theta\Lambda})$, which tends to $\varepsilon$ as $s\to1^-$.
+Hence $(1-s)\sum_k c(k)s^k\to L$.
+
+\emph{Step 3: the Ces\`aro means converge to $L$.} It suffices to treat the real and imaginary parts of $c$ separately,
+so let $c$ be real. Consider the series $\sum_k a_k$ with $a_0=c(0)$ and $a_k=c(k)-c(k-1)$ for $k\ge1$, whose
+partial sums are $c(k)$. By Step~2 it is Abel summable to $L$, and its partial sums are bounded below. By the theorem
+of Hardy and Littlewood \cite{HL}, in the form of \cite[Theorem~94]{Ha} (a short proof is due to Karamata \cite{Ka}),
+the series is $(C,1)$ summable to $L$, that is, $\frac1K\sum_{k<K}c(k)\to L$. \qed
+
+\section{Proof of Theorem~\ref{thm:totue}}\label{sec:totue}
+
+We build the system as the orbit closure of a single sequence of points on the circle, show that every power of the
+shift has a unique invariant measure, and then compute the averages \eqref{eq:double} along a subsequence of $N$.
+Let $\Torus=\mathbb R/\Z$, let $\alpha$ be irrational and set $a_j=4^j$ for $j\ge1$. For $m\in\Z$ let
+\[
+ b_m=\begin{cases}1/2,& m\in[2a_j,3a_j)\text{ for some odd }j\ge1,\\ 0,&\text{otherwise,}\end{cases}
+ \qquad x_m=m\alpha+b_m \pmod 1 .
+\]
+The intervals $[2a_j,3a_j)$ are pairwise disjoint, since $3a_j<2a_{j+1}$. Give $\Torus^{\Z}$ the product topology,
+let $T$ be the left shift, $(Ty)_m=y_{m+1}$, let $x=(x_m)_{m\in\Z}$, and let $X$ be the closure of $\{T^sx:s\in\Z\}$.
+Then $X$ is compact and metrizable, and $T$ restricts to a homeomorphism of $X$.
+
+\emph{Unique ergodicity of the powers.} Let
+\[
+ B=\{m\in\Z:b_{m+1}\ne b_m\}=\{2a_j-1,\;3a_j-1: j\ge1\text{ odd}\}.
+\]
+Consecutive elements of $B$ differ by $a_j$ and by $29a_j$ for successive odd $j$, so for every $D\ge1$ there is a
+finite number $C_D$ such that every interval of $M$ consecutive integers contains at most $C_D+1+M/D$ elements of $B$.
+On the orbit of $x$ the difference $y_1-y_0$ lies in $\{\alpha,\alpha+1/2\}$, and this two-point set is closed, so the
+same holds on $X$ and $h(y)=\mathbf 1_{\{y_1-y_0\ne\alpha\}}$ is continuous on $X$. For $y=T^sx$ and integers
+$q,L\ge1$ the sum $\sum_{r=0}^{L-1}h(T^{qr}y)$ counts elements of $B$ among $s,s+q,\dots,s+q(L-1)$, which lie in an
+interval of $qL$ integers; hence
+\[
+ \sum_{r=0}^{L-1}h(T^{qr}y)\le C_D+1+qL/D
+\]
+on the orbit of $x$, and by continuity on $X$. If $\nu$ is a $T^q$-invariant probability measure on $X$, integrating
+and dividing by $L$ gives $\int h\,d\nu\le(C_D+1)/L+q/D$, and letting $L\to\infty$ and then $D\to\infty$ gives
+$\int h\,d\nu=0$. The same argument applies to $h\circ T^i$ for every $i\in\Z$, so $\nu$-almost every $y$ satisfies
+$y_{m+1}-y_m=\alpha$ for all $m$, that is, $y=y(t)=(t+m\alpha)_{m\in\Z}$ for some $t\in\Torus$. Each $y(t)$ lies in
+$X$: choose $s\to-\infty$ with $s\alpha\to t$ in $\Torus$, and note that for each fixed $m$ we have $b_{m+s}=0$ once
+$s$ is negative enough. On $Y=\{y(t):t\in\Torus\}$ the map $T^q$ is conjugate to the rotation of $\Torus$ by $q\alpha$,
+which is irrational, so its only invariant probability measure is Lebesgue measure. Its image on $Y$ is $T^q$-invariant,
+and by the above it is the only $T^q$-invariant probability measure on $X$.
+
+\emph{The double averages.} Write $e(t)=\exp(2\pi it)$ and set $F(y)=e(2y_0)$ and $G(y)=e(-y_0)$. For $k\ge0$,
+\begin{equation}\label{eq:sign}
+ F(T^kx)\,G(T^{2k}x)=e\big(2k\alpha+2b_k-2k\alpha-b_{2k}\big)=e(-b_{2k})=(-1)^{2b_{2k}} .
+\end{equation}
+Let $c(k)$ denote this sign and $I_j=[a_j,3a_j/2)$. For $k\in I_j$ we have $2k\in[2a_j,3a_j)$, so $c(k)=(-1)^j$.
+Let $N_j$ be the least $N$ with $H(N)\ge5a_j/4$. Since $H(N+1)-H(N)\le1/2$, we have $5a_j/4\le H(N_j)<5a_j/4+1/2$, and
+for $j\ge2$ the interval $[\tfrac9{10}H(N_j),\tfrac{11}{10}H(N_j)]$ lies inside $I_j$. A Poisson variable of mean
+$\lambda$ lies outside $[\tfrac9{10}\lambda,\tfrac{11}{10}\lambda]$ with probability at most $100/\lambda$ by
+Chebyshev's inequality. With the total variation bound of Step~1 in Section~\ref{sec:transfer},
+\[
+ \Big|\frac1{N_j}\sum_{n=1}^{N_j}F(T^{\Omega(n)}x)G(T^{2\Omega(n)}x)-(-1)^j\Big|
+ \le 2\,\nu_{N_j}\big(\Z_{\ge0}\setminus I_j\big)
+ =O\big(H(N_j)^{-1/2}\big),
+\]
+which tends to $0$. The averages along $N_j$ with $j$ even tend to $1$, and along $N_j$ with $j$ odd to $-1$. \qed
+
+\begin{remark}
+The Ces\`aro averages of $c$ also diverge, as Theorem~\ref{thm:transfer} requires. For odd $j$ the number of $k<a_j$
+with $c(k)=-1$ is $\sum_{i<j,\ i\text{ odd}}a_i/2=(a_j-4)/30$, so $\frac1K\sum_{k<K}c(k)$ tends to $14/15$ along
+$K=a_j$ and to $13/45$ along $K=3a_j/2$, with $j$ odd.
+\end{remark}
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item \emph{Minimal and totally uniquely ergodic systems.} Is there a minimal homeomorphism $T$, all of whose
+positive powers are uniquely ergodic, for which \eqref{eq:double} diverges at some point? The point $x$ of
+Theorem~\ref{thm:totue} is not in the support of the invariant measure, and the system of Corollary~\ref{cor:se} has
+an odometer factor, so some of its powers have several invariant measures. By Theorem~\ref{thm:transfer} it would
+suffice to find such a system with divergent Ces\`aro double averages at a point. The construction of
+Theorem~\ref{thm:totue} cannot be made minimal as it stands: the blocks that produce the divergence are seen only
+from a point outside the support of the invariant measure, and in a minimal system every point lies in that
+support.
+
+\item \emph{A characterization at a point.} Step~1 of the proof of Theorem~\ref{thm:transfer} runs in both
+directions: the averages along $\Omega(n)$ of a bounded sequence $c$ converge if and only if its Poisson means
+$P_\lambda(c)$ converge as $\lambda\to\infty$. Which property of a point $x$ is equivalent to the convergence of
+\eqref{eq:double} at $x$ for all $F,G\in C(X)$? By Remark~\ref{rem:product} genericity of $(x,x)$ for $T\times T^2$ is
+necessary and unique ergodicity of its orbit closure is sufficient. For single averages genericity, even for an
+ergodic measure, is not enough, by the result of Furlong described above. The proof stops because Ces\`aro means control averages over long windows only, while a Poisson mean
+with mean $\lambda$ is an average over a window of length about $\sqrt\lambda$ around $\lambda$.
+
+\item \emph{Shifted arguments.} Theorem~\ref{thm:transfer} applies to any summand that depends on $n$ only through
+$\Omega(n)$, for instance $F(T^{\Omega(n)}x)G(T^{\Omega(n)^2}x)$. What can be said about
+\[
+ \frac1N\sum_{n\le N}F(T^{\Omega(n)}x)\,G(T^{\Omega(n+1)}x)
+\]
+in a uniquely ergodic system? Here the average is a mean
+against the joint law of $(\Omega(n),\Omega(n+1))$, and Step~1 of the proof would need a Poisson approximation for that
+joint law in place of \cite[Corollary~2.7]{CKT}.
+
+\item \emph{A rate.} Step~1 of the proof gives the rate $H(N)^{-1/2}\approx(\log\log N)^{-1/2}$ for the comparison
+with Poisson means, but Step~3 gives no rate. For sequences $c$ whose Ces\`aro means converge at a known rate, what
+is the best rate for the averages along $\Omega(n)$, when they converge?
+\end{enumerate}
+
+\section*{Code and data availability}
+No computation is needed for the proofs. The script \texttt{check\_divergence.py} uses Python~3 and its standard
+library. For the construction of Section~\ref{sec:totue} it checks exactly the elements of $B$ and their gaps up to
+$j=7$, the values $c(k)=(-1)^j$ on $I_j$ for $j\le7$, and the Ces\`aro averages of $c$ at $K=a_j$ and $K=3a_j/2$ for
+odd $j\le9$ against the formulas in the remark of Section~\ref{sec:totue}. It prints the averages along $\Omega(n)$ for
+$N$ a power of two from $2^{10}$ to $2^{20}$, and checks the mixture identity of Step~2 in floating point by numerical
+integration, to a relative error of $10^{-6}$. These computations illustrate the statements and are not used in the
+proofs. Its output is
+\texttt{CHECK.log}. Both are distributed with the source files. The work used Math Brain~\cite{MathBrainRepo}.
+
+\section*{Acknowledgments}
+This work was done by multiple AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math
+Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain
+paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs,
+by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its
+education credits program (credit 530550103).
+
+\begin{thebibliography}{99}
+
+\bibitem{BR}
+V.~Bergelson and F.~K.~Richter, \emph{Dynamical generalizations of the prime number theorem and disjointness of additive
+and multiplicative semigroup actions}, Duke Math.\ J.\ \textbf{171} (2022), 3133--3200.
+\url{https://doi.org/10.1215/00127094-2022-0055}; arXiv:2002.03498.
+
+\bibitem{CKT}
+D.~Charamaras, A.~Koutsogiannis and K.~Tsinas, \emph{Multiple ergodic averages for commuting multiplicative actions},
+preprint, arXiv:2609.00405v2, 2026. \url{https://arxiv.org/abs/2609.00405}
+
+\bibitem{Ha}
+G.~H.~Hardy, \emph{Divergent Series}, Clarendon Press, Oxford, 1949.
+
+\bibitem{HL}
+G.~H.~Hardy and J.~E.~Littlewood, \emph{Tauberian theorems concerning power series and Dirichlet's series whose
+coefficients are positive}, Proc.\ London Math.\ Soc.\ (2) \textbf{13} (1914), 174--191.
+\url{https://doi.org/10.1112/plms/s2-13.1.174}
+
+\bibitem{Ka}
+J.~Karamata, \emph{\"Uber die Hardy-Littlewoodschen Umkehrungen des Abelschen Stetigkeitssatzes}, Math.\ Z.\
+\textbf{32} (1930), 319--320. \url{https://doi.org/10.1007/BF01194636}
+
+\bibitem{KL}
+A.~Kanigowski and K.~Loyd, \emph{Visible measures along $\Omega(n)$ and distribution of horocycle orbits}, preprint,
+arXiv:2608.11382v1, 2026. \url{https://arxiv.org/abs/2608.11382}
+
+\bibitem{Lo}
+K.~Loyd, \emph{A dynamical approach to the asymptotic behavior of the sequence $\Omega(n)$}, Ergodic Theory Dynam.\
+Systems \textbf{43} (2023), 3685--3706. \url{https://doi.org/10.1017/etds.2022.81}
+
+\bibitem{OW}
+K.~Ouyang and Q.~Wu, \emph{CF-Nil systems and convergence of two-dimensional ergodic averages}, preprint,
+arXiv:2510.17267v1, 2025. \url{https://arxiv.org/abs/2510.17267}
+
+\bibitem{Ri}
+F.~K.~Richter, \emph{A new elementary proof of the Prime Number Theorem}, Bull.\ Lond.\ Math.\ Soc.\ \textbf{53}
+(2021), 1365--1375. \url{https://doi.org/10.1112/blms.12503}
+
+\bibitem{Te}
+G.~Tenenbaum, \emph{Moyennes effectives de fonctions multiplicatives complexes}, Ramanujan J.\ \textbf{44} (2017),
+641--701. \url{https://doi.org/10.1007/s11139-017-9949-7}; arXiv:1709.01315. Correction: Ramanujan J.\
+\textbf{53} (2020), 243--244.
+
+\bibitem{MathBrainRepo}
+Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, October 2026.
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}
+
+\bibitem{BrainFramework}
+Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+
+\end{thebibliography}
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics; the author chose the
+project and its list of problems, from which Problem~1.4 of \cite{CKT} was taken. Four AI sessions worked on it, two
+OpenAI Codex sessions (model gpt-6.2-sol) and two Claude Opus 5.5 (Anthropic) sessions, one of which consulted a
+second Claude model acting as reviewer. The first Codex session gave the example of Theorem~\ref{thm:totue} and its proof. The
+second Codex session refereed that proof without seeing the first session's notes. One Claude session pointed to
+the example of Ouyang and Wu and to the work of Kanigowski and Loyd, deduced Corollary~\ref{cor:se}, and wrote the present
+text, the proofs, the remarks and the open problems; the route of Theorem~\ref{thm:transfer} through Poisson, Abel and
+Ces\`aro means was proposed by that reviewer. The other Claude session checked the proofs step by step and
+checked the citations against the sources. The question is due to
+Charamaras, Koutsogiannis and Tsinas \cite{CKT}; the Poisson approximation is their Corollary~2.7, based on Tenenbaum
+\cite{Te}; the divergent additive averages in Corollary~\ref{cor:se} are those of Ouyang and Wu \cite{OW}; the
+Tauberian step is the theorem of Hardy and Littlewood \cite{HL}. No proof assistant was used. The human author
+directed and authorized the final release of this paper, stands behind every mathematical claim, citation and any
+remaining error, and assumes full and sole scholarly responsibility.
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\end{document}
