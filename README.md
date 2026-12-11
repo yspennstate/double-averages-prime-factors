@@ -1,6 +1,10 @@
 # Divergence of double ergodic averages along the number of prime factors
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25105724.svg)](https://doi.org/10.5281/zenodo.25105724)
+
 Yitzchak Shmalo (Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem)
+
+Archived on Zenodo: https://doi.org/10.5281/zenodo.25105724
 
 ## Abstract
 
