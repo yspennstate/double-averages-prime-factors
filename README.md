@@ -12,7 +12,7 @@ Let Ω(n) be the number of prime factors of n counted with multiplicity. Bergels
 
 ## Files
 
-- `double-averages-prime-factors.tex`, `double-averages-prime-factors.pdf`: the paper.
+- `double-averages-prime-factors.tex`, [`double-averages-prime-factors.pdf`](double-averages-prime-factors.pdf): the paper.
 - `check_divergence.py`: checks with Python 3 and its standard library. For the example of Theorem 1.3 it verifies exactly the phase boundaries and their gaps, the signs on the intervals I_j, and the Cesàro averages at K = a_j and K = 3a_j/2 against their closed forms; it prints the averages along Ω(n) for N a power of two from 2^10 to 2^20, and checks the Poisson-geometric mixture identity used in the proof of Theorem 1.1 by numerical integration in floating point.
 - `CHECK.log`: the output of `python3 check_divergence.py`.
 
